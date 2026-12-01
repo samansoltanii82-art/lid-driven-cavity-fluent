@@ -24,6 +24,23 @@ filled with fluid, whose top wall (the lid) slides at constant speed.
 | Mesh | Structured quads, tanh-clustered towards the walls, 32² to 256² cells, written by my own Python mesh generator |
 | Transient run | Second-order implicit time stepping, Δt = 0.02, t = 0 → 30 (L/U units), 128² mesh |
 
+## Inside Ansys Fluent
+
+The case set up and solved in Ansys Fluent 2026 R1 (Student): outline tree, boundary
+conditions (the moving `lid` and the no-slip `walls`) and the velocity field at Re = 1000.
+
+![Fluent window: velocity contour at Re = 1000](figures/fluent_window_contour.png)
+
+Convergence: the scaled residuals fall to about 10⁻⁶ for continuity in about 300 iterations.
+
+![Fluent window: scaled residuals](figures/fluent_window_residuals.png)
+
+Pictures exported directly from Fluent (Re = 1000, 128² mesh):
+
+| Mesh (clustered towards the walls) | Velocity magnitude | Streamlines (stream function) |
+|---|---|---|
+| ![mesh](figures/fluent_mesh.png) | ![velocity](figures/fluent_velocity_contour.png) | ![streamlines](figures/fluent_streamlines.png) |
+
 ## Results
 
 Centreline velocities compared with Ghia et al. (RMS error as a fraction of the lid speed):
@@ -71,6 +88,7 @@ scripts/run_case.py          steady case: python run_case.py N Re
 scripts/run_transient.py     spin-up: python run_transient.py 128 1000 30 0.02 5
 scripts/compare_ghia.py      validation plots and errors
 scripts/render_animation.py  animation (MP4 + GIF)
+scripts/fluent_pictures.py   mesh, contour and streamline pictures exported from Fluent
 data/                        Ghia et al. (1982) centreline data
 ```
 
